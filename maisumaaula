@@ -1,0 +1,14 @@
+create table produtos(
+	id serial primary key,
+	item varchar(100) not null,
+	qtd_estoque int,
+	custo_unitario decimal(10, 2),
+);
+insert into produtos(item, qtd_estoque, custo_unitario) values
+('pc game', 100, 5000.00),
+('pc barato', 10, 500.00),
+('pc medio', 1000, 2500.00);
+
+alter table produtos add valor_estoque numeric generated always as (qtd_estoque * custo_unitario) STORED;
+
+select * from produtos
